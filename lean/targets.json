@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-233708-955A-SpinOneRotationBoxes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ be a finite outcome set with $|A|\\ge 3$. The angle $\\theta\\in\\mathbb R$ represents a rotation about a fixed axis. Consider a family of real functions $p(a\\mid\\theta)$ indexed by $a\\in A$.\n\nThe general spin-1 correlation set $\\mathcal R_1^A$ consists of the families for which there are real coefficients $c_0(a),c_1(a),s_1(a),c_2(a),s_2(a)$ such that for every $a\\in A$ and $\\theta\\in\\mathbb R$,\n$$\np(a\\mid\\theta)=c_0(a)+c_1(a)\\cos\\theta+s_1(a)\\sin\\theta+c_2(a)\\cos(2\\theta)+s_2(a)\\sin(2\\theta).\n$$\nIn addition, $0\\le p(a\\mid\\theta)\\le 1$ for every $a,\\theta$ and $\\sum_{a\\in A}p(a\\mid\\theta)=1$ for every $\\theta$.\n\nThe quantum spin-1 correlation set $\\mathcal Q_1^A$ consists of the families realized as follows. Choose finite multiplicities $m_{-1},m_0,m_1\\in\\mathbb N_0$ and let $\\mathcal H=\\bigoplus_{j=-1}^{1}\\mathbb C^{m_j}$ and $U_\\theta=\\bigoplus_{j=-1}^{1}e^{ij\\theta}I_{m_j}$. There must be a density matrix $\\rho$ on $\\mathcal H$ and a positive operator-valued measure $(E_a)_{a\\in A}$ on $\\mathcal H$. Thus $\\rho$ and every $E_a$ are positive semidefinite, $\\operatorname{Tr}\\rho=1$, and $\\sum_{a\\in A}E_a=I_{\\mathcal H}$. The same $\\rho$ and $(E_a)_{a\\in A}$ must satisfy\n$$\np(a\\mid\\theta)=\\operatorname{Tr}(U_\\theta\\rho U_\\theta^\\dagger E_a)\n\\qquad\\text{for every }a\\in A,\\ \\theta\\in\\mathbb R.\n$$\n\nIs $\\mathcal Q_1^A=\\mathcal R_1^A$ for every finite outcome set $A$ with $|A|\\ge 3$?",
+          "title": "Quantum realizability of spin-1 rotation boxes with three or more outcomes",
+          "value": "The equality determines whether every normalized family of trigonometric probabilities of degree at most two, on any finite outcome set of size at least three, can be realized by one quantum state and one POVM."
+        },
+        "zh": {
+          "statement": "设 $A$ 是有限结果集，且 $|A|\\ge 3$。角度 $\\theta\\in\\mathbb R$ 表示绕固定轴的旋转。考虑以 $a\\in A$ 为指标的一族实值函数 $p(a\\mid\\theta)$。\n\n一般自旋 1 关联集合 $\\mathcal R_1^A$ 由满足下述条件的函数族组成。存在实系数 $c_0(a),c_1(a),s_1(a),c_2(a),s_2(a)$，使得对每个 $a\\in A$ 和 $\\theta\\in\\mathbb R$，\n$$\np(a\\mid\\theta)=c_0(a)+c_1(a)\\cos\\theta+s_1(a)\\sin\\theta+c_2(a)\\cos(2\\theta)+s_2(a)\\sin(2\\theta).\n$$\n此外，对所有 $a,\\theta$ 都有 $0\\le p(a\\mid\\theta)\\le 1$，且对每个 $\\theta$ 都有 $\\sum_{a\\in A}p(a\\mid\\theta)=1$。\n\n量子自旋 1 关联集合 $\\mathcal Q_1^A$ 由可按下述方式实现的函数族组成。取有限重数 $m_{-1},m_0,m_1\\in\\mathbb N_0$，令 $\\mathcal H=\\bigoplus_{j=-1}^{1}\\mathbb C^{m_j}$，$U_\\theta=\\bigoplus_{j=-1}^{1}e^{ij\\theta}I_{m_j}$。要求在 $\\mathcal H$ 上存在一个密度矩阵 $\\rho$ 和一组正算子值测度 $(E_a)_{a\\in A}$。也就是说，$\\rho$ 和每个 $E_a$ 都是半正定矩阵，且 $\\operatorname{Tr}\\rho=1$、$\\sum_{a\\in A}E_a=I_{\\mathcal H}$。同一个 $\\rho$ 和同一组 $(E_a)_{a\\in A}$ 必须满足\n$$\np(a\\mid\\theta)=\\operatorname{Tr}(U_\\theta\\rho U_\\theta^\\dagger E_a)\n\\qquad\\text{对每个 }a\\in A,\\ \\theta\\in\\mathbb R.\n$$\n\n对每个满足 $|A|\\ge 3$ 的有限结果集 $A$，是否都有 $\\mathcal Q_1^A=\\mathcal R_1^A$？",
+          "title": "三个及以上结果的自旋 1 旋转盒的量子可实现性",
+          "value": "该等式判定对每个至少有三个结果的有限结果集，每一族次数至多为二的归一化三角多项式概率能否由同一个量子态和同一组正算子值测度实现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Albert Aloy",
+          "Thomas D. Galley",
+          "Caroline L. Jones",
+          "Stefan L. Ludescher",
+          "Markus P. Müller"
+        ],
+        "locator": "§IV.B.3 (§4.2.3), final paragraph, printed and PDF p. 17, beginning “Hence, even though the set of spin correlations”. The question is restated in the first paragraph of §VII, p. 27.",
+        "path": "README.md",
+        "prior_credit": "Aloy, Galley, Jones, Ludescher, and Müller prove the inclusion of quantum into general spin-J correlations in Lemma 6 and equality for two outcomes at spin 1 in Theorem 6. TrureTuring proves equality for all finite outcome sets of cardinality at least three in D5.S3.Quantum.Measurement.RotationBoxes.SpinOneRotationBoxes.result at the cited revision.",
+        "revision": "0a867a093e1cca985f3f696a27732012d3849464",
+        "sha256": "04233b4da64be6a9a18f63f345353594d2941259281322286f5c750cf9803e27"
+      },
+      "state": "preparing",
+      "target_digest": "40ad5afeacd6f317447003c5b72d99276d11d09796c4afb31a84d492a5cb3aec"
+    }
+  }
 }
