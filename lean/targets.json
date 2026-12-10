@@ -24,6 +24,30 @@
           "value": "该等式判定对每个至少有三个结果的有限结果集，每一族次数至多为二的归一化三角多项式概率能否由同一个量子态和同一组正算子值测度实现。"
         }
       },
+      "review": {
+        "boundary_cases": "Cardinality three is included. Individual frequency blocks can be empty. An all-zero carrier cannot support trace one. Lower-degree polynomials and probabilities equal to zero or one remain within the relevant predicates.",
+        "correspondence": {
+          "conclusion": "QuantumSpinOne p is equivalent to RotationSpinOne p for every eligible A and every family p. Taking membership for each family gives the required equality.",
+          "correspondence": "The sigma index gives the finite direct sum, and the diagonal entries use frequencies −1, 0 and 1. The two membership predicates preserve the source witnesses, universal angle and outcome conditions and equality direction.",
+          "definitions": "Definition 1 and Eq. (4) specify the spectrum, common state, POVM and Born trace. Definition 2 with Lemma 5 and Eq. (33) specifies the degree-two real Fourier expansion and normalized probability conditions.",
+          "hypotheses": "The outcome set is finite and has cardinality at least three. All angle quantifiers range over the reals. Each quantum multiplicity is an arbitrary natural number.",
+          "reviewer": "site-review-_hJMusmoPot747ixkKoF9cBMnnBqVps_2tqGEiqMOjc",
+          "scope": "The target begins at three outcomes and fixes spin one for a rotation about one axis. The model allows a choice of state and POVM for each family. The paper treats binary equality and the full state-space embedding question separately.",
+          "source_statement": "The final paragraph of §IV.B.3, p. 17, asks whether the two spin-1 correlation sets are equal for every finite outcome set with at least three elements. §VII, p. 27, restates the same question."
+        },
+        "dependencies": "The frozen target imports only Mathlib. The planned proof cites the pinned TrureTuring result using a density-state conversion that preserves positive semidefiniteness, trace, POVM and Born trace.",
+        "domains": "The outcome type has a Fintype instance, p maps outcomes and real angles to reals, and the quantum operators are complex matrices on the sigma type of the finite frequency blocks.",
+        "evidence": {
+          "audit_sha256": "1c8ee1ad7b74e14587ee6e3539b8206330ac70d2a55212bf1ac7f071634ebd8c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9faea7895d24a74792d808c1c8ed676f518a7dde9fad12c28b1ebaff29d92466"
+        },
+        "nonvacuity": "Fin 3 satisfies the cardinality bound. Its constant uniform family is general by constant coefficients and quantum by a one-dimensional frequency-zero state with effects each equal to one third of the identity.",
+        "preparer": "site-publication-0a867a093e1cca985f3f696a27732012d3849464",
+        "reviewer": "site-review-_hJMusmoPot747ixkKoF9cBMnnBqVps_2tqGEiqMOjc",
+        "source_sha256": "04233b4da64be6a9a18f63f345353594d2941259281322286f5c750cf9803e27",
+        "target_digest": "40ad5afeacd6f317447003c5b72d99276d11d09796c4afb31a84d492a5cb3aec"
+      },
       "source": {
         "authors": [
           "Albert Aloy",
@@ -38,7 +62,7 @@
         "revision": "0a867a093e1cca985f3f696a27732012d3849464",
         "sha256": "04233b4da64be6a9a18f63f345353594d2941259281322286f5c750cf9803e27"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "40ad5afeacd6f317447003c5b72d99276d11d09796c4afb31a84d492a5cb3aec"
     }
   }
