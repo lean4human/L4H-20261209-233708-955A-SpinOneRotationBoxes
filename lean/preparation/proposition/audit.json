@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Cardinality three is included and the source asks about all larger finite cardinalities. The paper treats binary equality separately.",
+      "clause": "finite-outcome-domain",
+      "conclusion": "For every admitted outcome set the goal compares membership for each family, which expresses equality of the two sets on that outcome set.",
+      "definitions": "A finite outcome set is presented by a type with a Fintype instance. The curried family sends an outcome and a real angle to a real number.",
+      "dependencies": "Mathlib supplies Fintype.card, finite sums and the real numbers used in the function type.",
+      "hypotheses": "The cardinality inequality uses the size of the entire finite type and imposes exactly the lower bound of three from the question.",
+      "nonvacuity": "The domain contains Fin 3. The constant uniform probability family on Fin 3 supplies an example in the two sets.",
+      "quantifiers": "The target universally binds the finite type and then each real-valued family, with the same family used in both membership predicates.",
+      "scope_and_credit": "Aloy, Galley, Jones, Ludescher and Müller specify the threshold at the end of §IV.B.3, p. 17, and restate the question in §VII, p. 27.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The second-harmonic coefficients may both vanish. Allowing all nonconstant coefficients to vanish includes constant components.",
+      "clause": "general-fourier-expansion",
+      "conclusion": "Every component is a real trigonometric polynomial of degree at most two. Integer frequencies also give the required rotation periodicity.",
+      "definitions": "The displayed equality uses a constant term and the cosine and sine at frequencies one and two, exactly as in Eq. (33).",
+      "dependencies": "The expansion uses addition and multiplication on the reals and Mathlib Real.cos and Real.sin.",
+      "hypotheses": "This conjunct asserts the expansion for the given family. The probability bounds and normalization are separate conjuncts of RotationSpinOne.",
+      "nonvacuity": "The uniform family has the displayed expansion by taking the constant coefficient to be the uniform probability and all other coefficients to be zero.",
+      "quantifiers": "Five real coefficient functions are chosen for the family before the universal outcome and real angle. Evaluating them at an outcome fixes its coefficients for every angle.",
+      "scope_and_credit": "The coefficient convention comes from Lemma 5 on p. 9 and the spin-1 specialization from Eq. (33) in §IV.B.3, p. 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequalities include zero and one. A label may carry probability zero for every angle.",
+      "clause": "probability-and-normalization",
+      "conclusion": "Together these conditions make the Fourier family a probability distribution on the outcome set at every angle.",
+      "definitions": "The ordered real inequalities encode the closed unit interval. The finite sum is taken over the entire outcome type.",
+      "dependencies": "Fintype supplies the full finite indexing set and Mathlib BigOperators supplies the finite real sum.",
+      "hypotheses": "The bounds and the equation use the same functions as the Fourier conjunct and the same outcome type as the outer claim.",
+      "nonvacuity": "The constant distribution on a single chosen label, with zero probability for the other labels, satisfies both conjuncts.",
+      "quantifiers": "The pair of bounds is required for each outcome and each real angle, and the sum is required to equal one at each real angle.",
+      "scope_and_credit": "Both bounds and the normalization are explicitly included in Definition 2 in §III.B, p. 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each block can be absent through a zero multiplicity. If every multiplicity is zero, the density trace condition prevents a quantum witness.",
+      "clause": "rotation-representation",
+      "conclusion": "The diagonal matrix realizes the blockwise rotation in Eq. (4) with J equal to one. The phase is constant within each block.",
+      "definitions": "The sigma index enumerates a basis for the finite direct sum. Subtracting one from the block index gives the three frequencies −1, 0 and 1.",
+      "dependencies": "The sigma type, complex exponential and Matrix.diagonal from Mathlib implement the finite-dimensional representation.",
+      "hypotheses": "Each block has the natural multiplicity given by m. Its basis entries carry the corresponding scalar complex exponential.",
+      "nonvacuity": "Choosing only the frequency-zero block with multiplicity one gives a nonempty carrier and admits a scalar trace-one state.",
+      "quantifiers": "QuantumSpinOne existentially chooses one natural-valued function on Fin 3. The resulting carrier is shared by the state and every effect at all angles.",
+      "scope_and_credit": "The representation is Eq. (4) in §III.A, p. 7. The question uses the spin bound in Definition 1, which permits missing frequency blocks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pure or singular density matrix satisfies the state conditions when it has trace one. An empty carrier has trace zero.",
+      "clause": "density-matrix",
+      "conclusion": "This conjunct supplies the state for the Born relation that defines membership in the quantum correlation set.",
+      "definitions": "The state is a complex square matrix on Basis m. Positive semidefiniteness and trace one give precisely the density matrix conditions.",
+      "dependencies": "Matrix.PosSemidef and Matrix.trace express the two conditions in the frozen Mathlib target.",
+      "hypotheses": "The density matrix lives on the carrier of the rotation and satisfies both positivity and trace normalization.",
+      "nonvacuity": "On a one-dimensional carrier the matrix with sole entry one is positive semidefinite and has trace one.",
+      "quantifiers": "For each candidate family, the existential state follows the choice of multiplicities and precedes the universal outcome and angle.",
+      "scope_and_credit": "The state is the density matrix of Definition 1 in §III.A, p. 7. The solution uses the fixed upstream DensityState representation for the same conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An individual effect may be zero, and the identity may be assigned to a single label when the remaining effects vanish.",
+      "clause": "complete-povm",
+      "conclusion": "This conjunct provides a single complete measurement for the whole probability family.",
+      "definitions": "A finite POVM is the family of positive semidefinite effects whose matrix sum equals the identity on the common carrier.",
+      "dependencies": "Mathlib supplies the positivity predicate, the square-matrix identity and the finite sum of the effect matrices.",
+      "hypotheses": "Each effect uses the carrier selected for the state. Matrix one in the finite sum equation is the identity matrix.",
+      "nonvacuity": "On Fin 3 with a one-dimensional carrier, three scalar effects of value one third form a complete POVM.",
+      "quantifiers": "One function of the outcome indexes all effects. The existential POVM is chosen before the universal outcome and angle of the Born relation.",
+      "scope_and_credit": "Definition 1 in §III.A, p. 7, requires a single POVM on the same Hilbert space as the state and the rotation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole real line is covered and the integer phases are periodic. At angle zero the rule gives the trace of the state times the effect.",
+      "clause": "born-probabilities",
+      "conclusion": "Lean puts the trace on the left of the equality and embeds the real probability into the complex numbers. This is the same equality as the displayed Born rule.",
+      "definitions": "The state is conjugated by the rotation and its conjugate transpose. Multiplication by the matching effect and taking the trace gives the Born probability.",
+      "dependencies": "Matrix multiplication, conjugate transpose and trace implement the operator expression. The real-to-complex embedding makes the equality well typed.",
+      "hypotheses": "The trace relation uses the positive trace-one state and the positive normalized family of effects from the preceding conjuncts.",
+      "nonvacuity": "The one-dimensional frequency-zero realization with normalized scalar effects gives constant probabilities at every angle.",
+      "quantifiers": "The universal quantifiers follow the existential carrier, state and POVM, so those witnesses serve all outcomes and all real angles together.",
+      "scope_and_credit": "The exact trace order is the one in Definition 1, §III.A, p. 7. It is also the order used by the fixed TrureTuring predicates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The question includes exactly three outcomes and every larger finite cardinality. Spin remains fixed at one throughout the target.",
+      "clause": "correlation-set-equality",
+      "conclusion": "The positive proof obligation establishes equality of the two sets, including a quantum realization for each general spin-1 family and the converse inclusion.",
+      "definitions": "The two predicates name the membership conditions of Definitions 1 and 2 at spin one. Equality of the sets is equivalently equality of membership for every family.",
+      "dependencies": "The target depends on the two local predicates and Mathlib. The formal solution separately imports the fixed upstream theorem.",
+      "hypotheses": "The outer assumptions are finite A and the lower cardinality bound. The two family-specific conditions appear on opposite sides of the equivalence.",
+      "nonvacuity": "The three-outcome case is within scope, and a uniform family has a scalar quantum realization and a constant real Fourier expansion.",
+      "quantifiers": "After selecting each finite A of cardinality at least three, the target asks for both implications for every family on A.",
+      "scope_and_credit": "The authors give the inclusion in Lemma 6 and binary equality in Theorem 6. The full p. 17 question is answered by the fixed TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9faea7895d24a74792d808c1c8ed676f518a7dde9fad12c28b1ebaff29d92466",
+  "repository": "lean4human/L4H-20261209-233708-955A-SpinOneRotationBoxes",
+  "reviewer_operation": "site-review-_hJMusmoPot747ixkKoF9cBMnnBqVps_2tqGEiqMOjc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source question in §IV.B.3, p. 17, and its §VII restatement on p. 27 have the same finite multi-outcome scope. Definition 1 with Eq. (4) supplies the shared finite-dimensional quantum realization and its Born rule. Definition 2, Lemma 5 and Eq. (33) supply the real Fourier condition, bounds and normalization for all outcomes and angles. Every condition appears in the frozen README and Target.lean with the same quantifier order and content. Both membership directions are included. The paper credits the general inclusion to Lemma 6 and the binary spin-1 equality to Theorem 6. The pinned TrureTuring theorem supplies the requested multi-outcome equivalence.",
+  "source_digest": "04233b4da64be6a9a18f63f345353594d2941259281322286f5c750cf9803e27",
+  "target_id": "proposition"
+}

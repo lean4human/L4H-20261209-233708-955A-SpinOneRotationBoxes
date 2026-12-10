@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a finite outcome set with $|A|\\ge 3$. The angle $\\theta\\in\\mathbb R$ represents a rotation about a fixed axis. Consider a family of real functions $p(a\\mid\\theta)$ indexed by $a\\in A$.",
+      "id": "finite-outcome-domain",
+      "lean_fragment": "∀ (A : Type) [Fintype A], 3 ≤ Fintype.card A →\n    ∀ p : A → ℝ → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The general spin-1 correlation set $\\mathcal R_1^A$ consists of the families for which there are real coefficients $c_0(a),c_1(a),s_1(a),c_2(a),s_2(a)$ such that for every $a\\in A$ and $\\theta\\in\\mathbb R$,\n$$\np(a\\mid\\theta)=c_0(a)+c_1(a)\\cos\\theta+s_1(a)\\sin\\theta+c_2(a)\\cos(2\\theta)+s_2(a)\\sin(2\\theta).\n$$",
+      "id": "general-fourier-expansion",
+      "lean_fragment": "(∃ c₀ c₁ s₁ c₂ s₂ : A → ℝ,\n    ∀ (a : A) (θ : ℝ),\n      p a θ = c₀ a + c₁ a * Real.cos θ + s₁ a * Real.sin θ +\n        c₂ a * Real.cos (2 * θ) + s₂ a * Real.sin (2 * θ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In addition, $0\\le p(a\\mid\\theta)\\le 1$ for every $a,\\theta$ and $\\sum_{a\\in A}p(a\\mid\\theta)=1$ for every $\\theta$.",
+      "id": "probability-and-normalization",
+      "lean_fragment": "(∀ (a : A) (θ : ℝ), 0 ≤ p a θ ∧ p a θ ≤ 1) ∧\n    (∀ θ : ℝ, ∑ a : A, p a θ = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose finite multiplicities $m_{-1},m_0,m_1\\in\\mathbb N_0$ and let $\\mathcal H=\\bigoplus_{j=-1}^{1}\\mathbb C^{m_j}$ and $U_\\theta=\\bigoplus_{j=-1}^{1}e^{ij\\theta}I_{m_j}$.",
+      "id": "rotation-representation",
+      "lean_fragment": "abbrev SpinOneRotationTarget.Basis (m : Fin 3 → ℕ) :=\n  Σ j : Fin 3, Fin (m j)\n\nnoncomputable def SpinOneRotationTarget.rotation (m : Fin 3 → ℕ) (θ : ℝ) :\n    Matrix (Basis m) (Basis m) ℂ :=\n  Matrix.diagonal (fun i : Basis m =>\n    Complex.exp (Complex.I * (((i.1 : ℝ) - 1) * θ : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus $\\rho$ and every $E_a$ are positive semidefinite, $\\operatorname{Tr}\\rho=1$, and $\\sum_{a\\in A}E_a=I_{\\mathcal H}$.",
+      "id": "density-matrix",
+      "lean_fragment": "∃ ρ : Matrix (Basis m) (Basis m) ℂ, ρ.PosSemidef ∧ Matrix.trace ρ = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There must be a density matrix $\\rho$ on $\\mathcal H$ and a positive operator-valued measure $(E_a)_{a\\in A}$ on $\\mathcal H$. Thus $\\rho$ and every $E_a$ are positive semidefinite, $\\operatorname{Tr}\\rho=1$, and $\\sum_{a\\in A}E_a=I_{\\mathcal H}$.",
+      "id": "complete-povm",
+      "lean_fragment": "∃ E : A → Matrix (Basis m) (Basis m) ℂ,\n        ((∀ a, (E a).PosSemidef) ∧ ∑ a, E a = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same $\\rho$ and $(E_a)_{a\\in A}$ must satisfy\n$$\np(a\\mid\\theta)=\\operatorname{Tr}(U_\\theta\\rho U_\\theta^\\dagger E_a)\n\\qquad\\text{for every }a\\in A,\\ \\theta\\in\\mathbb R.\n$$",
+      "id": "born-probabilities",
+      "lean_fragment": "∀ (a : A) (θ : ℝ),\n            Matrix.trace (rotation m θ * ρ * (rotation m θ)ᴴ * E a) = (p a θ : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\mathcal Q_1^A=\\mathcal R_1^A$ for every finite outcome set $A$ with $|A|\\ge 3$?",
+      "id": "correlation-set-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (A : Type) [Fintype A], 3 ≤ Fintype.card A →\n    ∀ p : A → ℝ → ℝ,\n      SpinOneRotationTarget.QuantumSpinOne p ↔ SpinOneRotationTarget.RotationSpinOne p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0a867a093e1cca985f3f696a27732012d3849464",
+  "reading": {
+    "en": {
+      "contribution": "The target writes equality as membership equivalence for every real angle-function family on each eligible finite outcome type. It formalizes the degree-two expansion and probability conditions, and the common density matrix, rotation and POVM for a quantum realization.",
+      "credit": "Albert Aloy, Thomas D. Galley, Caroline L. Jones, Stefan L. Ludescher and Markus P. Müller pose the question in arXiv:2312.09278v2, §IV.B.3, p. 17. Their Lemma 6 gives quantum-to-general inclusion and Theorem 6 gives binary spin-1 equality. TrureTuring proves the complete equivalence in D5.S3.Quantum.Measurement.RotationBoxes.SpinOneRotationBoxes.result at b253d330cf4d798996da941c53ba792e34f46e40.",
+      "motivation": "The paper asks whether the binary spin-1 equality extends to every finite measurement with at least three outcomes. The new issue is whether the entire probability family can use a shared quantum state and one complete POVM.",
+      "statement": "Let $A$ be a finite outcome set with $|A|\\ge 3$. The angle $\\theta\\in\\mathbb R$ represents a rotation about a fixed axis. Consider a family of real functions $p(a\\mid\\theta)$ indexed by $a\\in A$.\n\nThe general spin-1 correlation set $\\mathcal R_1^A$ consists of the families for which there are real coefficients $c_0(a),c_1(a),s_1(a),c_2(a),s_2(a)$ such that for every $a\\in A$ and $\\theta\\in\\mathbb R$,\n$$\np(a\\mid\\theta)=c_0(a)+c_1(a)\\cos\\theta+s_1(a)\\sin\\theta+c_2(a)\\cos(2\\theta)+s_2(a)\\sin(2\\theta).\n$$\nIn addition, $0\\le p(a\\mid\\theta)\\le 1$ for every $a,\\theta$ and $\\sum_{a\\in A}p(a\\mid\\theta)=1$ for every $\\theta$.\n\nThe quantum spin-1 correlation set $\\mathcal Q_1^A$ consists of the families realized as follows. Choose finite multiplicities $m_{-1},m_0,m_1\\in\\mathbb N_0$ and let $\\mathcal H=\\bigoplus_{j=-1}^{1}\\mathbb C^{m_j}$ and $U_\\theta=\\bigoplus_{j=-1}^{1}e^{ij\\theta}I_{m_j}$. There must be a density matrix $\\rho$ on $\\mathcal H$ and a positive operator-valued measure $(E_a)_{a\\in A}$ on $\\mathcal H$. Thus $\\rho$ and every $E_a$ are positive semidefinite, $\\operatorname{Tr}\\rho=1$, and $\\sum_{a\\in A}E_a=I_{\\mathcal H}$. The same $\\rho$ and $(E_a)_{a\\in A}$ must satisfy\n$$\np(a\\mid\\theta)=\\operatorname{Tr}(U_\\theta\\rho U_\\theta^\\dagger E_a)\n\\qquad\\text{for every }a\\in A,\\ \\theta\\in\\mathbb R.\n$$\n\nIs $\\mathcal Q_1^A=\\mathcal R_1^A$ for every finite outcome set $A$ with $|A|\\ge 3$?",
+      "title": "Quantum realizability of spin-1 rotation boxes with three or more outcomes"
+    },
+    "zh": {
+      "contribution": "冻结目标对每个满足基数条件的有限结果类型和每族实值角度函数，陈述两种成员条件的等价。一般侧写明二次以内的三角展开、概率界和归一化，量子侧写明共享的密度矩阵、旋转和正算子值测度。",
+      "credit": "Albert Aloy、Thomas D. Galley、Caroline L. Jones、Stefan L. Ludescher 和 Markus P. Müller 在 arXiv:2312.09278v2 第 IV.B.3 节第 17 页提出此问。原文引理 6 证明量子关联包含于一般关联，定理 6 证明自旋 1 的两结果等式。TrureTuring 在固定提交 b253d330cf4d798996da941c53ba792e34f46e40 中以 D5.S3.Quantum.Measurement.RotationBoxes.SpinOneRotationBoxes.result 证明本题的完整等价。",
+      "motivation": "论文询问，自旋 1 的两结果关联等式能否推广到每个至少有三个结果的有限结果集。推广所需的是用同一个量子态和一个完整的正算子值测度实现整个概率函数族。",
+      "statement": "设 $A$ 是有限结果集，且 $|A|\\ge 3$。角度 $\\theta\\in\\mathbb R$ 表示绕固定轴的旋转。考虑以 $a\\in A$ 为指标的一族实值函数 $p(a\\mid\\theta)$。\n\n一般自旋 1 关联集合 $\\mathcal R_1^A$ 由满足下述条件的函数族组成。存在实系数 $c_0(a),c_1(a),s_1(a),c_2(a),s_2(a)$，使得对每个 $a\\in A$ 和 $\\theta\\in\\mathbb R$，\n$$\np(a\\mid\\theta)=c_0(a)+c_1(a)\\cos\\theta+s_1(a)\\sin\\theta+c_2(a)\\cos(2\\theta)+s_2(a)\\sin(2\\theta).\n$$\n此外，对所有 $a,\\theta$ 都有 $0\\le p(a\\mid\\theta)\\le 1$，且对每个 $\\theta$ 都有 $\\sum_{a\\in A}p(a\\mid\\theta)=1$。\n\n量子自旋 1 关联集合 $\\mathcal Q_1^A$ 由可按下述方式实现的函数族组成。取有限重数 $m_{-1},m_0,m_1\\in\\mathbb N_0$，令 $\\mathcal H=\\bigoplus_{j=-1}^{1}\\mathbb C^{m_j}$，$U_\\theta=\\bigoplus_{j=-1}^{1}e^{ij\\theta}I_{m_j}$。要求在 $\\mathcal H$ 上存在一个密度矩阵 $\\rho$ 和一组正算子值测度 $(E_a)_{a\\in A}$。也就是说，$\\rho$ 和每个 $E_a$ 都是半正定矩阵，且 $\\operatorname{Tr}\\rho=1$、$\\sum_{a\\in A}E_a=I_{\\mathcal H}$。同一个 $\\rho$ 和同一组 $(E_a)_{a\\in A}$ 必须满足\n$$\np(a\\mid\\theta)=\\operatorname{Tr}(U_\\theta\\rho U_\\theta^\\dagger E_a)\n\\qquad\\text{对每个 }a\\in A,\\ \\theta\\in\\mathbb R.\n$$\n\n对每个满足 $|A|\\ge 3$ 的有限结果集 $A$，是否都有 $\\mathcal Q_1^A=\\mathcal R_1^A$？",
+      "title": "三个及以上结果的自旋 1 旋转盒的量子可实现性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-233708-955A-SpinOneRotationBoxes",
+  "review_scope": {
+    "boundary_cases": "Cardinality three is included. Individual frequency blocks can be empty. An all-zero carrier cannot support trace one. Lower-degree polynomials and probabilities equal to zero or one remain within the relevant predicates.",
+    "correspondence": {
+      "conclusion": "QuantumSpinOne p is equivalent to RotationSpinOne p for every eligible A and every family p. Taking membership for each family gives the required equality.",
+      "correspondence": "The sigma index gives the finite direct sum, and the diagonal entries use frequencies −1, 0 and 1. The two membership predicates preserve the source witnesses, universal angle and outcome conditions and equality direction.",
+      "definitions": "Definition 1 and Eq. (4) specify the spectrum, common state, POVM and Born trace. Definition 2 with Lemma 5 and Eq. (33) specifies the degree-two real Fourier expansion and normalized probability conditions.",
+      "hypotheses": "The outcome set is finite and has cardinality at least three. All angle quantifiers range over the reals. Each quantum multiplicity is an arbitrary natural number.",
+      "reviewer": "site-review-_hJMusmoPot747ixkKoF9cBMnnBqVps_2tqGEiqMOjc",
+      "scope": "The target begins at three outcomes and fixes spin one for a rotation about one axis. The model allows a choice of state and POVM for each family. The paper treats binary equality and the full state-space embedding question separately.",
+      "source_statement": "The final paragraph of §IV.B.3, p. 17, asks whether the two spin-1 correlation sets are equal for every finite outcome set with at least three elements. §VII, p. 27, restates the same question."
+    },
+    "dependencies": "The frozen target imports only Mathlib. The planned proof cites the pinned TrureTuring result using a density-state conversion that preserves positive semidefiniteness, trace, POVM and Born trace.",
+    "domains": "The outcome type has a Fintype instance, p maps outcomes and real angles to reals, and the quantum operators are complex matrices on the sigma type of the finite frequency blocks.",
+    "nonvacuity": "Fin 3 satisfies the cardinality bound. Its constant uniform family is general by constant coefficients and quantum by a one-dimensional frequency-zero state with effects each equal to one third of the identity.",
+    "preparer": "site-publication-0a867a093e1cca985f3f696a27732012d3849464",
+    "reviewer": "site-review-_hJMusmoPot747ixkKoF9cBMnnBqVps_2tqGEiqMOjc",
+    "source_sha256": "04233b4da64be6a9a18f63f345353594d2941259281322286f5c750cf9803e27",
+    "target_digest": "40ad5afeacd6f317447003c5b72d99276d11d09796c4afb31a84d492a5cb3aec"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Albert Aloy",
+      "Thomas D. Galley",
+      "Caroline L. Jones",
+      "Stefan L. Ludescher",
+      "Markus P. Müller"
+    ],
+    "locator": "§IV.B.3 (§4.2.3), final paragraph, printed and PDF p. 17, beginning “Hence, even though the set of spin correlations”. The question is restated in the first paragraph of §VII, p. 27.",
+    "path": "README.md",
+    "prior_credit": "Aloy, Galley, Jones, Ludescher, and Müller prove the inclusion of quantum into general spin-J correlations in Lemma 6 and equality for two outcomes at spin 1 in Theorem 6. TrureTuring proves equality for all finite outcome sets of cardinality at least three in D5.S3.Quantum.Measurement.RotationBoxes.SpinOneRotationBoxes.result at the cited revision.",
+    "revision": "0a867a093e1cca985f3f696a27732012d3849464",
+    "sha256": "04233b4da64be6a9a18f63f345353594d2941259281322286f5c750cf9803e27"
+  },
+  "source_digest": "04233b4da64be6a9a18f63f345353594d2941259281322286f5c750cf9803e27",
+  "sources": {
+    "README.md": {
+      "sha256": "04233b4da64be6a9a18f63f345353594d2941259281322286f5c750cf9803e27"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder Matrix\n\nabbrev SpinOneRotationTarget.Basis (m : Fin 3 → ℕ) :=\n  Σ j : Fin 3, Fin (m j)\n\nnoncomputable def SpinOneRotationTarget.rotation (m : Fin 3 → ℕ) (θ : ℝ) :\n    Matrix (Basis m) (Basis m) ℂ :=\n  Matrix.diagonal (fun i : Basis m =>\n    Complex.exp (Complex.I * (((i.1 : ℝ) - 1) * θ : ℝ)))\n\n/-- Membership in the spin-1 quantum correlation set of Definition 1. -/\ndef SpinOneRotationTarget.QuantumSpinOne {A : Type} [Fintype A] (p : A → ℝ → ℝ) : Prop :=\n  ∃ m : Fin 3 → ℕ,\n    ∃ ρ : Matrix (Basis m) (Basis m) ℂ, ρ.PosSemidef ∧ Matrix.trace ρ = 1 ∧\n      ∃ E : A → Matrix (Basis m) (Basis m) ℂ,\n        ((∀ a, (E a).PosSemidef) ∧ ∑ a, E a = 1) ∧\n          ∀ (a : A) (θ : ℝ),\n            Matrix.trace (rotation m θ * ρ * (rotation m θ)ᴴ * E a) = (p a θ : ℂ)\n\n/-- Membership in the general spin-1 correlation set of Definition 2. -/\ndef SpinOneRotationTarget.RotationSpinOne {A : Type} [Fintype A] (p : A → ℝ → ℝ) : Prop :=\n  (∃ c₀ c₁ s₁ c₂ s₂ : A → ℝ,\n    ∀ (a : A) (θ : ℝ),\n      p a θ = c₀ a + c₁ a * Real.cos θ + s₁ a * Real.sin θ +\n        c₂ a * Real.cos (2 * θ) + s₂ a * Real.sin (2 * θ)) ∧\n    (∀ (a : A) (θ : ℝ), 0 ≤ p a θ ∧ p a θ ≤ 1) ∧\n    (∀ θ : ℝ, ∑ a : A, p a θ = 1)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A : Type) [Fintype A], 3 ≤ Fintype.card A →\n    ∀ p : A → ℝ → ℝ,\n      SpinOneRotationTarget.QuantumSpinOne p ↔ SpinOneRotationTarget.RotationSpinOne p\n",
+    "state": "preparing",
+    "target_digest": "40ad5afeacd6f317447003c5b72d99276d11d09796c4afb31a84d492a5cb3aec"
+  },
+  "target_id": "proposition"
+}
